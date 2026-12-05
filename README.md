@@ -150,6 +150,16 @@ grep -n "MAX=\|TOLERANSI\|DIBLOKIR\|-ge" /usr/bin/tendang
 cat /etc/cron.d/tendang
 service cron status | grep Active
 ````
+## delete
+````
+rm -f /etc/cron.d/tendang
+rm -f /usr/bin/tendang
+for U in $(ls /tmp/baned/ 2>/dev/null); do passwd -u $U; echo "dibuka: $U"; done
+rm -rf /tmp/baned/* /tmp/toleransi/*
+service cron restart
+cat /etc/cron.d/tendang 2>&1 || echo "cron tendang wes ilang"
+ls /usr/bin/tendang 2>&1 || echo "script tendang wes ilang"
+````
 ## cek status
 ````
 cat /root/log-limit.txt; echo "---"; ls -l /usr/bin/tendang /etc/cron.d/tendang
